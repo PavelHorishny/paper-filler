@@ -17,7 +17,7 @@ app:
 
     - id: "AMK"                  # например: szczecin-wojska-1
       label: "Małkowskiego"               # текст в выпадающем списке, например: "Szczecin, Wojska Polskiego 1 — общежитие"
-      region: "Zachodniopom."   # województwo
+      region: "Zachodniopomorskie"   # województwo
       district: "Szczecin"            # powiat
       commune: "Szczecin"             # gmina
       city: "Szczecin"                # miejscowość
@@ -30,7 +30,7 @@ app:
 
     - id: "JG74"
       label: "Jagiellońska 74"
-      region: "Zachodniopom."
+      region: "Zachodniopomorskie"
       district: "Szczecin"
       commune: "Szczecin"
       city: "Szczecin"
@@ -43,7 +43,7 @@ app:
 
     - id: "JG83"
       label: "Jagiellońska 83"
-      region: "Zachodniopom."
+      region: "Zachodniopomorskie"
       district: "Szczecin"
       commune: "Szczecin"
       city: "Szczecin"
@@ -56,7 +56,7 @@ app:
 
     - id: "JP"
       label: "Jana Pawła"
-      region: "Zachodniopom."
+      region: "Zachodniopomorskie"
       district: "Szczecin"
       commune: "Szczecin"
       city: "Szczecin"
@@ -69,7 +69,7 @@ app:
 
     - id: "ZOL"
       label: "Żółkiewskiego"
-      region: "Zachodniopom."
+      region: "Zachodniopomorskie"
       district: "Szczecin"
       commune: "Szczecin"
       city: "Szczecin"
@@ -82,7 +82,7 @@ app:
 
     - id: "Jag"
       label: "Jagiełły"
-      region: "Zachodniopom."
+      region: "Zachodniopomorskie"
       district: "Szczecin"
       commune: "Szczecin"
       city: "Szczecin"
@@ -95,7 +95,7 @@ app:
 
     - id: "BL"
       label: "Śmiałego"
-      region: "Zachodniopom."
+      region: "Zachodniopomorskie"
       district: "Szczecin"
       commune: "Szczecin"
       city: "Szczecin"
@@ -108,7 +108,7 @@ app:
 
     - id: "PT"
       label: "Potulicka"
-      region: "Zachodniopom."
+      region: "Zachodniopomorskie"
       district: "Szczecin"
       commune: "Szczecin"
       city: "Szczecin"
@@ -121,7 +121,7 @@ app:
 
     - id: "LUK"
       label: "Łukasińskiego"
-      region: "Zachodniopom."
+      region: "Zachodniopomorskie"
       district: "Szczecin"
       commune: "Szczecin"
       city: "Szczecin"
@@ -134,7 +134,7 @@ app:
 
     - id: "LOK"
       label: "Łokietka"
-      region: "Zachodniopom."
+      region: "Zachodniopomorskie"
       district: "Szczecin"
       commune: "Szczecin"
       city: "Szczecin"
@@ -147,7 +147,7 @@ app:
 
     - id: "BRZ4"
       label: "Brzechwy 4"
-      region: "Zachodniopom."
+      region: "Zachodniopomorskie"
       district: "Szczecin"
       commune: "Szczecin"
       city: "Szczecin"
@@ -160,7 +160,7 @@ app:
 
     - id: "BRZ6"
       label: "Brzechwy 6"
-      region: "Zachodniopom."
+      region: "Zachodniopomorskie"
       district: "Szczecin"
       commune: "Szczecin"
       city: "Szczecin"

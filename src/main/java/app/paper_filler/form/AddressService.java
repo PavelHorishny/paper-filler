@@ -45,11 +45,13 @@ public class AddressService {
 
     public Address fillLocalAddress(Address address) {
         Address filled = new Address();
-        if(address.getRegion() != null && !address.getRegion().isEmpty()){
+        if(address.getRegion() != null && !address.getRegion().isEmpty()) filled.setRegion(transliterationService.transliterate(address.getRegion(), Citizenship.PL));
+
+/*        if(address.getRegion() != null && !address.getRegion().isEmpty()){
             filled.setRegion(transliterationService.transliterate(address.getRegion(), Citizenship.PL));
         }else {
             filled.setRegion("Zachodniopom.");
-        }
+        }*/
         if(address.getDistrict() != null && !address.getDistrict().isEmpty()){
             filled.setDistrict(transliterationService.transliterate(address.getDistrict(), Citizenship.PL));
         }else {
