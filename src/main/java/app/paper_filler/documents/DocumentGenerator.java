@@ -158,55 +158,56 @@ public class DocumentGenerator {
 
     private void collectData(Map<String, Object> data, ClientForm form){
         for(Tags tag : Tags.values()){
-            switch (tag){
-                case NAME -> data.put(tag.value, form.getName());
-                case SURNAME -> data.put(tag.value, form.getSurname());
-                case FULFILMENT_DATE -> data.put(tag.value, formatDate(form.getFulfilmentDate()));
-                case LOCATION -> data.put(tag.value, "Szczecin");
-                case PESEL -> data.put(tag.value, form.getPesel());
-                case HOME_ADDRESS -> data.put(tag.value, form.getHomeAddress().shortAddress());
-                case LOCAL_ADDRESS -> data.put(tag.value, form.getLocalAddress().shortAddress());
-                case VIBER -> data.put(tag.value, text(form.getViber()));
-                case PHONE -> data.put(tag.value, text(form.getPhoneNumber()));
-                case MAIL -> data.put(tag.value, text(form.getEmail()));
-                case BIRTH_DATE -> data.put(tag.value, formatDate(form.getBirthDate()));
-                case BIRTH_PLACE -> data.put(tag.value, text(form.getBirthPlace()));
-                case CITIZENSHIP -> data.put(tag.value, form.getCitizenship().getCountry());
-                case PASSPORT_SERIES -> data.put(tag.value, form.getPassport().getSeries());
-                case PASSPORT_NUMBER -> data.put(tag.value, form.getPassport().getNumber());
-                case HOME_REGION_LABEL -> data.put(tag.value,getShorts(tag,form.getHomeAddress().getRegion()));
-                case LOCAL_REGION_LABEL -> data.put(tag.value,getShorts(tag,form.getLocalAddress().getRegion()));
-                case LOCAL_REGION -> data.put(tag.value, form.getLocalAddress().getRegion());
-                case HOME_REGION -> data.put(tag.value, form.getHomeAddress().getRegion());
-                case LOCAL_DISTRICT_LABEL -> data.put(tag.value,getShorts(tag,form.getLocalAddress().getDistrict()));
-                case LOCAL_DISTRICT -> data.put(tag.value, form.getLocalAddress().getDistrict());
-                case HOME_DISTRICT_LABEL -> data.put(tag.value,getShorts(tag,form.getHomeAddress().getDistrict()));
-                case HOME_DISTRICT -> data.put(tag.value, form.getHomeAddress().getDistrict());
-                case LOCAL_COMMUNE_LABEL -> data.put(tag.value,getShorts(tag,form.getLocalAddress().getCommune()));
-                case LOCAL_COMMUNE -> data.put(tag.value, form.getLocalAddress().getCommune());
-                case HOME_COMMUNE_LABEL -> data.put(tag.value,getShorts(tag,form.getHomeAddress().getCommune()));
-                case HOME_COMMUNE -> data.put(tag.value, form.getHomeAddress().getCommune());
-                case LOCAL_STREET_LABEL -> data.put(tag.value,getShorts(tag,form.getLocalAddress().getStreet()));
-                case LOCAL_STREET -> data.put(tag.value, form.getLocalAddress().getStreet());
-                case HOME_STREET_LABEL -> data.put(tag.value,getShorts(tag,form.getHomeAddress().getStreet()));
-                case HOME_STREET -> data.put(tag.value, form.getHomeAddress().getStreet());
-                case LOCAL_HOUSE -> data.put(tag.value, form.getLocalAddress().getHouse());
-                case HOME_HOUSE -> data.put(tag.value, form.getHomeAddress().getHouse());
-                case LOCAL_APARTMENT -> data.put(tag.value, form.getLocalAddress().getApartment());
-                case HOME_APARTMENT -> data.put(tag.value, form.getHomeAddress().getApartment());
-                case LOCAL_POSTAL_CODE -> data.put(tag.value, form.getLocalAddress().getPostalCode());
-                case HOME_POSTAL_CODE -> data.put(tag.value, form.getHomeAddress().getPostalCode());
-                case LOCAL_CITY_LABEL -> data.put(tag.value, getShorts(tag,form.getLocalAddress().getCity()));
-                case LOCAL_CITY -> data.put(tag.value,form.getLocalAddress().getCity());
-                case HOME_CITY_LABEL -> data.put(tag.value,getShorts(tag,form.getHomeAddress().getCity()));
-                case HOME_CITY -> data.put(tag.value, form.getHomeAddress().getCity());
-                case TAX_OFFICE -> data.put(tag.value, form.getTaxOffice() != null ? form.getTaxOffice().getAddress() : "");
-                case BANK_ACCOUNT -> data.put(tag.value, formatAccount(form.getAccount()));
-                case SCHOOL_NAME -> data.put(tag.value, text(form.getSchoolName()));
-                case MONTH -> data.put(tag.value, form.getFulfilmentDate().format(MONTH));
-                case ROLE -> data.put(tag.value, "magazynier");
-                case BANK_NAME -> data.put(tag.value, text(form.getBank()));
-            }
+            Object value = switch (tag){
+                case NAME -> form.getName();
+                case SURNAME -> form.getSurname();
+                case FULFILMENT_DATE -> formatDate(form.getFulfilmentDate());
+                case LOCATION -> "Szczecin";
+                case PESEL -> form.getPesel();
+                case HOME_ADDRESS -> form.getHomeAddress().shortAddress();
+                case LOCAL_ADDRESS -> form.getLocalAddress().shortAddress();
+                case VIBER -> text(form.getViber());
+                case PHONE -> text(form.getPhoneNumber());
+                case MAIL -> text(form.getEmail());
+                case BIRTH_DATE -> formatDate(form.getBirthDate());
+                case BIRTH_PLACE -> text(form.getBirthPlace());
+                case CITIZENSHIP -> form.getCitizenship().getCountry();
+                case PASSPORT_SERIES -> form.getPassport().getSeries();
+                case PASSPORT_NUMBER -> form.getPassport().getNumber();
+                case HOME_REGION_LABEL -> getShorts(tag,form.getHomeAddress().getRegion());
+                case LOCAL_REGION_LABEL -> getShorts(tag,form.getLocalAddress().getRegion());
+                case LOCAL_REGION -> form.getLocalAddress().getRegion();
+                case HOME_REGION -> form.getHomeAddress().getRegion();
+                case LOCAL_DISTRICT_LABEL -> getShorts(tag,form.getLocalAddress().getDistrict());
+                case LOCAL_DISTRICT -> form.getLocalAddress().getDistrict();
+                case HOME_DISTRICT_LABEL -> getShorts(tag,form.getHomeAddress().getDistrict());
+                case HOME_DISTRICT -> form.getHomeAddress().getDistrict();
+                case LOCAL_COMMUNE_LABEL -> getShorts(tag,form.getLocalAddress().getCommune());
+                case LOCAL_COMMUNE -> form.getLocalAddress().getCommune();
+                case HOME_COMMUNE_LABEL -> getShorts(tag,form.getHomeAddress().getCommune());
+                case HOME_COMMUNE -> form.getHomeAddress().getCommune();
+                case LOCAL_STREET_LABEL -> getShorts(tag,form.getLocalAddress().getStreet());
+                case LOCAL_STREET -> form.getLocalAddress().getStreet();
+                case HOME_STREET_LABEL -> getShorts(tag,form.getHomeAddress().getStreet());
+                case HOME_STREET -> form.getHomeAddress().getStreet();
+                case LOCAL_HOUSE -> form.getLocalAddress().getHouse();
+                case HOME_HOUSE -> form.getHomeAddress().getHouse();
+                case LOCAL_APARTMENT -> form.getLocalAddress().getApartment();
+                case HOME_APARTMENT -> form.getHomeAddress().getApartment();
+                case LOCAL_POSTAL_CODE -> form.getLocalAddress().getPostalCode();
+                case HOME_POSTAL_CODE -> form.getHomeAddress().getPostalCode();
+                case LOCAL_CITY_LABEL -> getShorts(tag,form.getLocalAddress().getCity());
+                case LOCAL_CITY -> form.getLocalAddress().getCity();
+                case HOME_CITY_LABEL -> getShorts(tag,form.getHomeAddress().getCity());
+                case HOME_CITY -> form.getHomeAddress().getCity();
+                case TAX_OFFICE -> form.getTaxOffice() != null ? form.getTaxOffice().getAddress() : "";
+                case BANK_ACCOUNT -> formatAccount(form.getAccount());
+                case SCHOOL_NAME -> text(form.getSchoolName());
+                case MONTH -> form.getFulfilmentDate().format(MONTH);
+                case ROLE -> "magazynier";
+                case BANK_NAME -> text(form.getBank());
+            };
+            data.put(tag.value,value);
         }
     }
 }

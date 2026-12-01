@@ -64,9 +64,10 @@ public class TerytAddressFinder implements PlAddressFinder {
             }else{
                 name = (c[8] + " " + c[7]).strip();
             }*/
-            String name = (c[8] + " " + c[7]).strip();   // NAZWA_2 + NAZWA_1: "Marcina Borzymowskiego"
+            String name = (c[8] + " " + c[7]).strip(); // NAZWA_2 + NAZWA_1: "Marcina Borzymowskiego"
+            String shortName = c[7].strip();
             streetsByCity.computeIfAbsent(sym, k -> new ArrayList<>())
-                    .add(new StreetSuggestion(c[5], c[6], name));
+                    .add(new StreetSuggestion(c[5], c[6], name,shortName));
         }
     }
 

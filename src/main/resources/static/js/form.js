@@ -245,7 +245,8 @@ attachSuggestions(
         : Promise.resolve([]),              // город не выбран из подсказок — улицы не ищем
     streetLabel,
     s => {
-                    plStreet.value = s.name;
+                    //plStreet.value = s.name;
+                    plStreet.value = s.shortName;
                     streetSym = s.symUl;
                     void fillPostcode();
                     void fillTaxOffice();
@@ -317,6 +318,8 @@ taxSelect.addEventListener('change', () => { taxSelect.dataset.auto = 'false'; }
 
 // ---------- Подсказки украинских адресов (Новая Почта) ----------
 const uaCity   = document.getElementById('homeAddress.city');
+const uaDistrict = document.getElementById('homeAddress.district');
+const uaCommune = document.getElementById('homeAddress.commune');
 const uaStreet = document.getElementById('homeAddress.street');
 const uaRegion = document.getElementById('homeAddress.region');
 let uaCityRef  = null;   // Ref выбранного города — только если у него есть улицы
@@ -338,6 +341,14 @@ attachSuggestions(
         uaCity.value   = c.name;
         uaRegion.value = c.area;
         uaRegion.dataset.auto = 'true';
+        if(!uaDistrict.value || uaDistrict.dataset.auto === 'true') {
+            uaDistrict.value = c.name;
+            uaDistrict.dataset.auto = 'true';
+        }
+        if(!uaCommune.value || uaCommune.dataset.auto === 'true'){
+            uaCommune.value = c.name;
+            uaCommune.dataset.auto = 'true';
+        }
         uaCityRef = c.streetsAvailable ? c.ref : null;
     }
 );
