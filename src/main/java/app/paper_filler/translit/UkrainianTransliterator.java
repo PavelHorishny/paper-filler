@@ -1,5 +1,6 @@
 package app.paper_filler.translit;
 
+import app.paper_filler.common.CaseUtils;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
