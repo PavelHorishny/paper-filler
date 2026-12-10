@@ -1,5 +1,7 @@
 package app.paper_filler.uaaddress;
 
+import app.paper_filler.form.Citizenship;
+import app.paper_filler.translit.TransliterationService;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.slf4j.Logger;
@@ -18,24 +20,63 @@ import java.util.Map;
 public class NovaPoshtaAddressFinder implements UaAddressFinder {
 
     private static final Logger log = LoggerFactory.getLogger(NovaPoshtaAddressFinder.class);
+    private static final int MAX_SUGGESTIONS = 10;
 
     private final RestClient rest = RestClient.create("https://api.novaposhta.ua/v2.0/json/");
     private final ObjectMapper mapper;
+    private final TransliterationService transliterationService;
     private final String apiKey;
 
     public NovaPoshtaAddressFinder(ObjectMapper mapper,
+                                   TransliterationService transliterationService,
                                    @Value("${app.nova-poshta-key:}") String apiKey){
         this.mapper = mapper;
         this.apiKey = apiKey;
+        this.transliterationService=transliterationService;
         if(apiKey.isBlank()){
             log.warn("NOVA_POSHTA_API_KEY is not set — Ukrainian address suggestions are off");
         }
     }
     @Override
-    public List<UaCitySuggestion> findCities(String query) {
+    public List<UaCitySuggestion> findCities(String query){
         if(apiKey.isBlank() || query == null || query.trim().length() < 2) return List.of();
+        String q = query.trim();
 
-        String json = call("searchSettlements", Map.of("CityName",query.trim(),"Limit","10"));
+        if(hasCyrillic(q)) return searchCities(q,"10");
+
+        List<UaCitySuggestion> byLayout = searchCities(KeyboardLayout.toCyrillic(q),"10");
+        if(!byLayout.isEmpty()) return byLayout;
+
+        return findCitiesByTranslit(q);
+    }
+
+    private List<UaCitySuggestion> findCitiesByTranslit(String latin){
+        String cyrillic = LatinToCyrillic.convert(latin);
+        String typed = latin.toLowerCase();
+
+        for(int length = 3; length >=2; length--){
+            if(cyrillic.length()<length) continue;
+
+            List<UaCitySuggestion> result = new ArrayList<>();
+            for(UaCitySuggestion c : searchCities(cyrillic.substring(0,length),"100")){
+                if(toLatin(c.name()).contains(typed)) result.add(c);
+                if(result.size()==MAX_SUGGESTIONS) break;
+            }
+            if(!result.isEmpty()) return result;
+        }
+        return List.of();
+    }
+
+    private boolean hasCyrillic(String text) {
+        for(char ch : text.toCharArray()){
+            if(Character.UnicodeBlock.of(ch) == Character.UnicodeBlock.CYRILLIC) return true;
+        }
+        return false;
+    }
+
+    private List<UaCitySuggestion> searchCities(String query,String limit) {
+
+        String json = call("searchSettlements", Map.of("CityName",query.trim(),"Limit",limit));
         List<UaCitySuggestion> result = new ArrayList<>();
         try{
             CitiesResponse response = mapper.readValue(json,CitiesResponse.class);
@@ -51,11 +92,39 @@ public class NovaPoshtaAddressFinder implements UaAddressFinder {
     }
 
     @Override
-    public List<UaStreetSuggestion> findStreets(String cityRef, String query) {
+    public List<UaStreetSuggestion> findStreets ( String cityRef, String query){
         if(apiKey.isBlank() || cityRef == null || query == null || query.trim().length() <2) return List.of();
+        String q = query.trim();
+
+        if(hasCyrillic(q)) return searchStreets(cityRef,q,"10");
+
+        List<UaStreetSuggestion> byLayout = searchStreets(cityRef,KeyboardLayout.toCyrillic(q),"10");
+        if(!byLayout.isEmpty()) return byLayout;
+
+        return findStreetsByTranslit(cityRef,q);
+    }
+
+    private List<UaStreetSuggestion> findStreetsByTranslit(String cityRef,String latin){
+        String cyrillic = LatinToCyrillic.convert(latin);
+        String typed = latin.toLowerCase();
+
+        for(int length=3;length>=2;length--){
+            if(cyrillic.length()<length) continue;
+
+            List<UaStreetSuggestion> result = new ArrayList<>();
+            for(UaStreetSuggestion s : searchStreets(cityRef,cyrillic.substring(0,length), "100")){
+                if(toLatin(s.name()).contains(typed)) result.add(s);
+                if(result.size() == MAX_SUGGESTIONS) break;
+            }
+            if(!result.isEmpty()) return result;
+        }
+        return List.of();
+    }
+
+    private List<UaStreetSuggestion> searchStreets(String cityRef, String query, String limit) {
 
         String json = call("searchSettlementStreets",
-                Map.of("SettlementRef", cityRef, "StreetName", query.trim(), "Limit", "10"));
+                Map.of("SettlementRef", cityRef, "StreetName", query.trim(), "Limit", limit));
         List<UaStreetSuggestion> result = new ArrayList<>();
         try{
             StreetsResponse response = mapper.readValue(json, StreetsResponse.class);
@@ -68,6 +137,10 @@ public class NovaPoshtaAddressFinder implements UaAddressFinder {
             log.warn("Nova Poshta streets failed for '{}': {}", query, e.getMessage());
         }
         return result;
+    }
+
+    private String toLatin(String text) {
+        return transliterationService.transliterate(text, Citizenship.UA).toLowerCase();
     }
 
     private String call(String method, Map<String,String> properties) {
