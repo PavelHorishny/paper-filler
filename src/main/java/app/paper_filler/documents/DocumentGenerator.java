@@ -145,10 +145,10 @@ public class DocumentGenerator {
         TagShorteningModels model = Arrays.stream(TagShorteningModels.values()).filter(m -> m.tag==tag).findFirst().orElse(null);
         if (model == null) return tag.value;
         //if (value.isEmpty()) return model.full;
-        if(value==null || value.length() + model.full.length() <= model.maxLength){
+        if(value==null || value.length() + model.full.length() < model.maxLength-1){
             return model.full;
         }else {
-            if(value.length()+model.shorter.length() <= model.maxLength){
+            if(value.length()+model.shorter.length() < model.maxLength-1){
                 return model.shorter;
             }else {
                 return model.shortest;
