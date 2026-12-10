@@ -19,7 +19,6 @@ import java.util.List;
 import java.util.Map;
 
 @Service
-@RequiredArgsConstructor
 public class NovaPoshtaAddressFinder implements UaAddressFinder {
 
     private static final Logger log = LoggerFactory.getLogger(NovaPoshtaAddressFinder.class);
@@ -31,9 +30,11 @@ public class NovaPoshtaAddressFinder implements UaAddressFinder {
     private final String apiKey;
 
     public NovaPoshtaAddressFinder(ObjectMapper mapper,
+                                   TransliterationService transliterationService,
                                    @Value("${app.nova-poshta-key:}") String apiKey){
         this.mapper = mapper;
         this.apiKey = apiKey;
+        this.transliterationService=transliterationService;
         if(apiKey.isBlank()){
             log.warn("NOVA_POSHTA_API_KEY is not set — Ukrainian address suggestions are off");
         }
