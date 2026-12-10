@@ -17,7 +17,6 @@ public class TransliterationService {
             case UA -> ukrainian.transliterate(text);
             case BY -> belarusian.transliterate(text);
             case PL,MD -> text;
-
         };
     }
 
