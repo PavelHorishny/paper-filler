@@ -17,16 +17,10 @@ app:
   nova-poshta-key: ${NOVA_POSHTA_API_KEY:}
   templates-dir: ./templates
   release:
-    version: 0.6.1
+    version: 0.7.0
     notes:
-      - "It's not the tree that forsakes the flower"
-      - "But the flower that forsakes the tree"
-      - "Someday I'll learn to love these scars"
-      - "Still fresh from the red-hot blade of your words"
-      - "Did you ever hear what I told you?"
-      - "Did you ever read what I wrote you?"
-      - "How blind can you be, don't you see?"
-      - "You chose the long road but I'll be waiting"
+      - "Украинский адрес: город и улицу можно набирать латиницей, как в паспорте (Kyiv, Sumska)"
+      - "Подсказки находят адрес, даже если забыли переключить раскладку (rb]d → Київ)"
 
 server:
   port: ${PORT:8080}
